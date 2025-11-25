@@ -1,0 +1,387 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     min-height: 100vh;
+     position: relative;
+     overflow-x: hidden;
+ }
+
+ body::before {
+     content: '';
+     position: fixed;
+     top: 0;
+     left: 0;
+     right: 0;
+     bottom: 0;
+     background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,165.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+     background-size: cover;
+     background-position: bottom;
+     pointer-events: none;
+ }
+
+ .container {
+     max-width: 420px;
+     margin: 80px auto;
+     background: rgba(255, 255, 255, 0.95);
+     backdrop-filter: blur(10px);
+     padding: 3rem;
+     border-radius: 20px;
+     text-align: center;
+     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+     position: relative;
+     z-index: 1;
+     animation: slideUp 0.5s ease-out;
+ }
+
+ @keyframes slideUp {
+     from {
+         opacity: 0;
+         transform: translateY(30px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .container h1 {
+     color: #667eea;
+     font-size: 2.2rem;
+     margin-bottom: 0.5rem;
+     font-weight: 700;
+ }
+
+ .container>p {
+     color: #666;
+     margin-bottom: 2rem;
+     font-size: 0.95rem;
+ }
+
+ .hidden {
+     display: none !important;
+ }
+
+ header {
+     padding: 1.5rem 2.5rem;
+     color: white;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+     position: relative;
+     z-index: 10;
+ }
+
+ header h2 {
+     font-size: 1.8rem;
+     font-weight: 600;
+ }
+
+ .header-director {
+     background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+ }
+
+ .header-teacher {
+     background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+ }
+
+ .header-student {
+     background: linear-gradient(135deg, #d35400 0%, #e67e22 100%);
+ }
+
+ .user-info {
+     font-size: 0.95rem;
+     display: flex;
+     align-items: center;
+     gap: 15px;
+ }
+
+ /* Botões e Inputs */
+ button {
+     cursor: pointer;
+     padding: 12px 24px;
+     border: none;
+     border-radius: 8px;
+     font-weight: 600;
+     transition: all 0.3s ease;
+     font-size: 0.95rem;
+ }
+
+ button:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+ }
+
+ button:active {
+     transform: translateY(0);
+ }
+
+ .header-director button,
+ .header-teacher button,
+ .header-student button {
+     border: 2px solid white;
+     background: rgba(255, 255, 255, 0.1);
+     color: white;
+     padding: 8px 18px;
+     backdrop-filter: blur(10px);
+ }
+
+ .header-director button:hover,
+ .header-teacher button:hover,
+ .header-student button:hover {
+     background: white;
+     color: #2c3e50;
+ }
+
+ main {
+     padding: 2.5rem;
+     max-width: 1000px;
+     margin: 0 auto;
+     position: relative;
+     z-index: 1;
+ }
+
+ section {
+     margin-bottom: 2.5rem;
+ }
+
+ section h3 {
+     color: #2c3e50;
+     margin-bottom: 1rem;
+     font-size: 1.5rem;
+     font-weight: 600;
+ }
+
+ .card {
+     background: white;
+     padding: 25px;
+     margin-bottom: 20px;
+     border-radius: 15px;
+     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+     transition: all 0.3s ease;
+ }
+
+ .card:hover {
+     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+     transform: translateY(-3px);
+ }
+
+ input,
+ select,
+ textarea {
+     width: 100%;
+     padding: 14px 16px;
+     margin: 8px 0 15px 0;
+     border: 2px solid #e0e0e0;
+     border-radius: 10px;
+     box-sizing: border-box;
+     font-size: 0.95rem;
+     transition: all 0.3s ease;
+     background: #f8f9fa;
+ }
+
+ input:focus,
+ select:focus,
+ textarea:focus {
+     outline: none;
+     border-color: #667eea;
+     background: white;
+     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+ }
+
+ textarea {
+     min-height: 100px;
+     resize: vertical;
+     font-family: inherit;
+ }
+
+ label {
+     display: block;
+     text-align: left;
+     font-weight: 600;
+     color: #2c3e50;
+     margin-top: 10px;
+     margin-bottom: 5px;
+ }
+
+ form button {
+     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+     color: white;
+     width: 100%;
+     margin-top: 10px;
+     font-size: 1rem;
+     padding: 14px;
+ }
+
+ form button:hover {
+     background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+ }
+
+ .hint {
+     font-size: 0.85rem;
+     color: #555;
+     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+     padding: 15px;
+     border-radius: 12px;
+     margin-top: 25px;
+     text-align: left;
+     border-left: 4px solid #667eea;
+ }
+
+ .hint code {
+     background: #667eea;
+     color: white;
+     padding: 3px 8px;
+     border-radius: 5px;
+     font-family: 'Courier New', monospace;
+ }
+
+ .material-item {
+     border-left: 5px solid #16a085;
+     background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+     padding: 20px;
+     margin-bottom: 20px;
+     border-radius: 12px;
+     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+     transition: all 0.3s ease;
+ }
+
+ .material-item:hover {
+     transform: translateX(5px);
+     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+ }
+
+ .material-item h4 {
+     color: #2c3e50;
+     margin: 10px 0;
+ }
+
+ .material-item small:first-child {
+     background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+     color: white;
+     padding: 4px 12px;
+     border-radius: 20px;
+     font-weight: 600;
+ }
+
+ .btn-danger {
+     background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+     color: white;
+     width: auto;
+ }
+
+ .btn-danger:hover {
+     background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+ }
+
+ .pdf-link {
+     color: #c0392b;
+     text-decoration: none;
+     font-weight: 600;
+     display: inline-block;
+     margin-top: 10px;
+     padding: 8px 15px;
+     background: #fee;
+     border-radius: 8px;
+     transition: all 0.3s ease;
+ }
+
+ .pdf-link:hover {
+     background: #c0392b;
+     color: white;
+     transform: translateX(5px);
+ }
+
+ /* Tabela */
+ .table-container {
+     overflow-x: auto;
+     margin-top: 15px;
+ }
+
+ table {
+     width: 100%;
+     border-collapse: collapse;
+     background: white;
+ }
+
+ table th {
+     background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+     color: white;
+     padding: 15px;
+     text-align: left;
+     font-weight: 600;
+ }
+
+ table td {
+     padding: 12px 15px;
+     border-bottom: 1px solid #e0e0e0;
+ }
+
+ table tr:hover {
+     background: #f8f9fa;
+ }
+
+ #student-requests-list {
+     list-style: none;
+ }
+
+ #student-requests-list li {
+     background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+     padding: 15px;
+     margin-bottom: 10px;
+     border-radius: 10px;
+     border-left: 4px solid #16a085;
+     transition: all 0.3s ease;
+ }
+
+ #student-requests-list li:hover {
+     transform: translateX(5px);
+     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+ }
+
+ #materials-feed p {
+     text-align: center;
+     color: #888;
+     padding: 30px;
+     font-style: italic;
+ }
+
+ /* Responsividade */
+ @media (max-width: 768px) {
+     .container {
+         margin: 40px 20px;
+         padding: 2rem;
+     }
+
+     header {
+         flex-direction: column;
+         gap: 15px;
+         text-align: center;
+     }
+
+     main {
+         padding: 1.5rem;
+     }
+ }
+
+ /* Animação de entrada para dashboards */
+ .dashboard {
+     animation: fadeIn 0.4s ease-out;
+ }
+
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }

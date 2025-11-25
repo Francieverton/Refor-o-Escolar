@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar Seguro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="login-container" class="container">
+        <h1>🎓 Portal Escolar</h1>
+        <p>Acesso Restrito</p>
+        <form id="login-form">
+            <input type="text" id="login-id" placeholder="Matrícula (ID)" required>
+            <input type="password" id="login-pass" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+
+    </div>
+
+    <div id="director-dashboard" class="dashboard hidden">
+        <header class="header-director">
+            <h2>📊 Painel do Diretor</h2>
+            <div class="user-info">Olá, <span id="dir-name">Diretor</span> <button onclick="logout()">Sair</button>
+            </div>
+        </header>
+        <main>
+            <section>
+                <h3>Cadastrar Novo Usuário</h3>
+                <div class="card">
+                    <form id="register-form">
+                        <label>Tipo de Usuário:</label>
+                        <select id="reg-role" onchange="toggleSubjectField()">
+                            <option value="student">Aluno</option>
+                            <option value="teacher">Professor</option>
+                        </select>
+
+                        <input type="text" id="reg-name" placeholder="Nome Completo" required>
+                        <input type="text" id="reg-id" placeholder="Criar Matrícula (Login)" required>
+                        <input type="password" id="reg-pass" placeholder="Criar Senha" required>
+
+                        <div id="reg-subject-group" class="hidden">
+                            <label>Disciplina Ministrada:</label>
+                            <select id="reg-subject">
+                                <option value="matematica">Matemática</option>
+                                <option value="portugues">Português</option>
+                                <option value="biologia">Biologia</option>
+                                <option value="historia">História</option>
+                            </select>
+                        </div>
+
+                        <button type="submit">Cadastrar Usuário</button>
+                    </form>
+                </div>
+            </section>
+
+            <section>
+                <h3>Gerenciar Pagamentos</h3>
+                <div class="card">
+                    <form id="payment-form">
+                        <input type="text" id="pay-employee" placeholder="Nome do Funcionário" required>
+                        <input type="number" id="pay-amount" placeholder="Valor (R$)" required>
+                        <button type="submit">Registrar Pagamento</button>
+                    </form>
+                    <div class="table-container">
+                        <table id="payment-table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="teacher-dashboard" class="dashboard hidden">
+        <header class="header-teacher">
+            <div>
+                <h2>👨‍🏫 Painel do Professor</h2>
+                <small id="teacher-info-display"></small>
+            </div>
+            <button onclick="logout()">Sair</button>
+        </header>
+        <main>
+            <section>
+                <h3>Dúvidas dos Alunos</h3>
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <button onclick="clearRequests()" class="btn-danger">Limpar Dúvidas</button>
+                </div>
+                <div class="card">
+                    <ul id="student-requests-list"></ul>
+                </div>
+            </section>
+
+            <section>
+                <h3>Enviar Material</h3>
+                <div class="card">
+                    <form id="material-form">
+                        <input type="text" id="material-title" placeholder="Título" required>
+                        <textarea id="material-content" placeholder="Descrição..." required></textarea>
+                        <label>Anexar PDF:</label>
+                        <input type="file" id="material-file" accept="application/pdf">
+                        <button type="submit">Publicar</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="student-dashboard" class="dashboard hidden">
+        <header class="header-student">
+            <h2>👨‍🎓 Painel do Aluno</h2>
+            <div class="user-info">Olá, <span id="student-name-display">Aluno</span> <button
+                    onclick="logout()">Sair</button></div>
+        </header>
+        <main>
+            <section>
+                <h3>Tirar Dúvida</h3>
+                <div class="card">
+                    <form id="request-form">
+                        <label>Matéria:</label>
+                        <select id="request-subject">
+                            <option value="matematica">Matemática</option>
+                            <option value="portugues">Português</option>
+                            <option value="biologia">Biologia</option>
+                            <option value="historia">História</option>
+                        </select>
+                        <input type="text" id="request-topic" placeholder="Dúvida ou Assunto" required>
+                        <button type="submit">Enviar</button>
+                    </form>
+                </div>
+            </section>
+
+            <section>
+                <h3>Materiais Disponíveis</h3>
+                <div id="materials-feed"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
